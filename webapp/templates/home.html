@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Assignment demonstrations</h1>
+<p class="lede">Each module below runs the submitted code live in the browser. Pick a module to open its
+working demo; every step of the assignment is on that module's page.</p>
+
+<section class="modules" aria-label="Modules">
+  {% for m in modules %}
+  <a class="module-row" href="{{ m.url }}">
+    <div class="module-num">{{ '%02d' % m.number }}</div>
+    <div>
+      <div class="module-title">Module {{ m.number }}: {{ m.title }}</div>
+      <div class="lede" style="margin:0">{{ m.summary }}</div>
+      <div class="module-steps">{% for s in m.steps %}<span>{{ s }}</span>{% endfor %}</div>
+    </div>
+    <span class="btn primary module-open">Open demo</span>
+  </a>
+  {% endfor %}
+  <p class="empty-note">Later modules are added here as they are completed.</p>
+</section>
+{% endblock %}

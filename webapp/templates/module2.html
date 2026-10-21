@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Module 2: Calibration and single-view metrology{% endblock %}
+{% block crumb %}<span class="crumb">/ Module 2</span>{% endblock %}
+{% block head %}
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$']], tags: 'ams' },
+    startup: { typeset: false }
+  };
+</script>
+<!-- libraries are vendored in static/vendor so the demo also works offline -->
+<script defer src="{{ url_for('static', filename='vendor/tex-svg-full.js') }}"></script>
+<script defer src="{{ url_for('static', filename='vendor/marked.min.js') }}"></script>
+<script defer src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<h1>Camera calibration and single-view metrology</h1>
+<p class="lede">Calibrate a smartphone camera, measure the real size of an object from one photo taken more than
+2 m away, check the method on 20 measurements, and relate the images of a point seen by two cameras.</p>
+
+<div id="calibStatus" class="status none">No camera calibrated yet. Start with step 1.</div>
+
+<nav class="tabs" aria-label="Assignment steps">
+  <a href="#calibrate" data-tab="calibrate"><span class="n">1</span> Calibrate</a>
+  <a href="#measure" data-tab="measure"><span class="n">2</span> Measure</a>
+  <a href="#validate" data-tab="validate"><span class="n">3</span> Validate</a>
+  <a href="#theory" data-tab="theory">Theory</a>
+</nav>
+
+<!-- ====================================================================== -->
+<section class="panel" id="panel-calibrate">
+  <div class="cols">
+    <div>
+      <form class="sheet" id="calibForm">
+        <h2>Calibrate the camera</h2>
+        <div class="drop" id="calibDrop" tabindex="0" role="button" aria-label="Choose checkerboard photos">
+          <strong>Choose or drop checkerboard photos</strong><br>
+          <span id="calibCount">15 to 25 photos from different angles</span>
+        </div>
+        <input type="file" id="calibFiles" accept="image/*,.heic" multiple hidden>
+        <div class="row2">
+          <div><label for="cols">Inner corners across</label><input type="number" id="cols" value="9" min="3"></div>
+          <div><label for="rows">Inner corners down</label><input type="number" id="rows" value="6" min="3"></div>
+        </div>
+        <label for="square">Square size (mm)</label>
+        <input type="number" id="square" value="25" step="0.01" min="1">
+        <p class="hint">Measure the printed square with a ruler; the printer may scale it.</p>
+        <label class="check"><input type="checkbox" id="fixk3"> Fix k3 (use with fewer than 10 photos)</label>
+        <button class="btn primary block" id="calibBtn" type="submit"><span class="spinner"></span>Run calibration</button>
+        <div class="progress" id="calibProg" hidden><div></div></div>
+        <div class="msg" id="calibMsg"></div>
+      </form>
+
+      <div class="sheet">
+        <h3 style="margin-top:0">Checkerboard</h3>
+        <p class="hint" style="margin-bottom:8px">10 x 7 squares of 25 mm (9 x 6 inner corners). Print at 100% scale and tape it to something flat.</p>
+        <div class="btnrow" style="margin-top:0">
+          <a class="btn" href="checkerboard.pdf?paper=letter">Letter PDF</a>
+          <a class="btn" href="checkerboard.pdf?paper=a4">A4 PDF</a>
+        </div>
+        <h3>Already calibrated?</h3>
+        <div class="btnrow" style="margin-top:0">
+          <button class="btn" type="button" id="calibUploadBtn">Load calibration.json</button>
+          <a class="btn" id="calibDownload" href="api/calibration/download">Download current</a>
+        </div>
+        <input type="file" id="calibJson" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <div id="calibResult">
+      <div class="sheet"><p class="hint" style="margin:0">Results appear here: the camera matrix K, lens distortion,
+        reprojection error per photo and the detected corners.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<section class="panel" id="panel-measure">
+  <div class="cols wide-left">
+    <div>
+      <div class="viewer" id="viewer">
+        <div class="placeholder" id="viewerPlaceholder">
+          <p><strong style="color:#fff">Upload a photo of the object</strong><br>
+          Same phone, camera, resolution and orientation as in calibration.</p>
+          <button class="btn" type="button" id="mUploadBtn2">Choose photo</button>
+        </div>
+        <canvas id="mcanvas" hidden></canvas>
+        <canvas class="loupe" id="loupe" width="170" height="170"></canvas>
+      </div>
+      <div class="viewer-bar">
+        <span id="clickHint">Click the object's corners in order: top-left, top-right, bottom-right, bottom-left.</span>
+        <span class="spacer"></span>
+        <button class="btn" type="button" id="undoPt">Undo point</button>
+        <button class="btn" type="button" id="clearPts">Clear points</button>
+        <button class="btn" type="button" id="saveAnnot">Save annotated image</button>
+      </div>
+      <p class="hint">Drag a point to adjust it. The magnifier shows full-resolution pixels under the cursor.</p>
+    </div>
+
+    <div>
+      <div class="sheet">
+        <h2>Measure an object</h2>
+        <button class="btn" type="button" id="mUploadBtn" style="width:100%">Choose photo</button>
+        <input type="file" id="mFile" accept="image/*,.heic" hidden>
+        <p class="hint" id="mImgInfo"></p>
+        <label>What to measure</label>
+        <div class="seg">
+          <label><input type="radio" name="mode" value="rect" checked><span>Width and height</span></label>
+          <label><input type="radio" name="mode" value="line"><span>One length</span></label>
+        </div>
+        <label for="dist">Distance from camera to object (m)</label>
+        <input type="number" id="dist" value="2.50" step="0.001" min="0.1">
+        <p class="hint" id="distHint"></p>
+        <label for="dtype">How the distance was measured</label>
+        <select id="dtype">
+          <option value="depth">Perpendicular to the object's face</option>
+          <option value="range">Straight from the lens to the object's center</option>
+        </select>
+        <details>
+          <summary>Uncertainty assumptions</summary>
+          <div class="row2">
+            <div><label for="sigZ">Distance ± (cm)</label><input type="number" id="sigZ" value="1" step="0.1" min="0"></div>
+            <div><label for="sigPx">Click ± (px)</label><input type="number" id="sigPx" value="2" step="0.5" min="0"></div>
+          </div>
+        </details>
+        <button class="btn primary block" id="measureBtn" type="button" disabled><span class="spinner"></span>Measure</button>
+        <div class="msg" id="mMsg"></div>
+      </div>
+
+      <div class="sheet" id="mResult" hidden></div>
+
+      <form class="sheet" id="logForm" hidden>
+        <h3 style="margin-top:0">Add to the validation log</h3>
+        <label for="objName">Object</label>
+        <input type="text" id="objName" placeholder="e.g. Textbook cover" required>
+        <div class="row2" id="truthFields"></div>
+        <p class="hint">Ground truth from a ruler or tape measure, in cm.</p>
+        <button class="btn primary block" type="submit">Add to log</button>
+        <div class="msg" id="logMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<section class="panel" id="panel-validate">
+  <div class="sheet">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline">
+      <h2 style="margin:0">Validation log</h2>
+      <span class="hint" style="margin:0"><span class="count-badge" id="vCount">0</span> of 20 measurements</span>
+      <span style="flex:1"></span>
+      <a class="btn" href="api/validation/export.csv">Export CSV</a>
+      <button class="btn" type="button" id="vImportBtn">Import CSV</button>
+      <button class="btn" type="button" id="vSample">Load synthetic demo data</button>
+      <button class="btn danger" type="button" id="vClear">Clear log</button>
+      <input type="file" id="vImport" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="msg" id="vMsg"></div>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table class="data" id="vTable">
+        <thead><tr>
+          <th>#</th><th>Object</th><th>Dimension</th><th class="num">Distance (m)</th>
+          <th class="num">True (cm)</th><th class="num">Measured (cm)</th><th class="num">Error (cm)</th>
+          <th class="num">Error (%)</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>Add a row by hand</summary>
+      <form id="manualForm" class="row3" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;align-items:end;margin-top:8px">
+        <div><label>Object</label><input type="text" name="object" required></div>
+        <div><label>Dimension</label><input type="text" name="dimension" value="width"></div>
+        <div><label>Distance (m)</label><input type="number" name="distance_m" step="0.001"></div>
+        <div><label>True (cm)</label><input type="number" name="true_cm" step="0.01" required></div>
+        <div><label>Measured (cm)</label><input type="number" name="measured_cm" step="0.01" required></div>
+        <button class="btn" type="submit">Add</button>
+      </form>
+    </details>
+  </div>
+
+  <div class="sheet">
+    <h2>Error statistics</h2>
+    <div class="kv" id="vStats"><div><span class="k">No measurements yet</span></div></div>
+    <p class="hint" id="vFit"></p>
+    <div class="charts">
+      <div><h3>Measured against true</h3><div class="chart-box"><canvas id="chScatter"></canvas></div></div>
+      <div><h3>Signed error per measurement</h3><div class="chart-box"><canvas id="chErr"></canvas></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================================== -->
+<section class="panel" id="panel-theory">
+  <div class="cols wide-left">
+    <article class="sheet theory" id="theoryDoc"><p>Loading the derivation…</p></article>
+    <div>
+      <form class="sheet" id="verifyForm">
+        <h2>Check the equations numerically</h2>
+        <p class="hint">Builds a random oblique two-camera rig, projects 50 points into both cameras and checks every
+          derived relation against direct projection and OpenCV.</p>
+        <label>Camera 2 rotation (deg)</label>
+        <div class="row3">
+          <div><input type="number" id="yaw" value="30" step="1" aria-label="Yaw"><p class="hint">yaw</p></div>
+          <div><input type="number" id="pitch" value="5" step="1" aria-label="Pitch"><p class="hint">pitch</p></div>
+          <div><input type="number" id="roll" value="3" step="1" aria-label="Roll"><p class="hint">roll</p></div>
+        </div>
+        <label>Camera 2 center in camera 1 frame (m)</label>
+        <div class="row3">
+          <div><input type="number" id="bx" value="-0.8" step="0.05" aria-label="X"><p class="hint">X</p></div>
+          <div><input type="number" id="by" value="0.05" step="0.05" aria-label="Y"><p class="hint">Y</p></div>
+          <div><input type="number" id="bz" value="0.2" step="0.05" aria-label="Z"><p class="hint">Z</p></div>
+        </div>
+        <button class="btn primary block" type="submit"><span class="spinner"></span>Run the check</button>
+        <div class="msg" id="verMsg"></div>
+      </form>
+      <div class="sheet verify-out" id="verifyOut" hidden></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='module2.js') }}"></script>
+{% endblock %}

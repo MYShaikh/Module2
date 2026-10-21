@@ -1,0 +1,8 @@
+# Desktop / laptop install (includes OpenCV GUI windows for scripts/step2_measure.py)
+numpy>=1.24
+opencv-python>=4.8
+Pillow>=10.0
+pillow-heif>=0.16      # opens iPhone HEIC photos (optional but recommended)
+matplotlib>=3.7        # plots in scripts/step3_validate.py
+flask>=3.0
+scipy>=1.10            # optional: exact Student-t quantiles (a built-in table is used otherwise)

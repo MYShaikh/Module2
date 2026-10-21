@@ -1,0 +1,21 @@
+id,object,dimension,distance_m,true_cm,measured_cm,image,points,mode,notes
+1,A4 paper,width,2.352,21.0,20.684,synthetic_object_01,"578.16,669.56;693.30,667.82;692.97,831.79;581.51,833.31",rect,SYNTHETIC - replace with real data
+2,A4 paper,height,2.352,29.7,29.84,synthetic_object_01,"578.16,669.56;693.30,667.82;692.97,831.79;581.51,833.31",rect,SYNTHETIC - replace with real data
+3,Laptop,width,2.973,31.2,30.979,synthetic_object_02,"793.04,670.98;927.55,671.51;927.74,766.29;794.95,766.70",rect,SYNTHETIC - replace with real data
+4,Laptop,height,2.973,22.1,21.976,synthetic_object_02,"793.04,670.98;927.55,671.51;927.74,766.29;794.95,766.70",rect,SYNTHETIC - replace with real data
+5,Book,width,3.808,15.5,15.569,synthetic_object_03,"833.17,541.37;886.60,540.71;885.31,621.81;834.02,621.01",rect,SYNTHETIC - replace with real data
+6,Book,height,3.808,23.5,23.827,synthetic_object_03,"833.17,541.37;886.60,540.71;885.31,621.81;834.02,621.01",rect,SYNTHETIC - replace with real data
+7,Door sign,width,3.539,30.0,30.204,synthetic_object_04,"891.32,433.43;1002.73,432.50;1000.87,469.45;892.90,470.99",rect,SYNTHETIC - replace with real data
+8,Door sign,height,3.539,10.0,10.235,synthetic_object_04,"891.32,433.43;1002.73,432.50;1000.87,469.45;892.90,470.99",rect,SYNTHETIC - replace with real data
+9,Poster,width,2.912,45.0,45.383,synthetic_object_05,"691.48,281.07;891.92,280.39;890.24,546.99;690.40,547.43",rect,SYNTHETIC - replace with real data
+10,Poster,height,2.912,60.0,60.075,synthetic_object_05,"691.48,281.07;891.92,280.39;890.24,546.99;690.40,547.43",rect,SYNTHETIC - replace with real data
+11,Monitor,width,3.541,53.1,53.035,synthetic_object_06,"871.31,571.31;1062.14,574.03;1064.34,685.67;870.08,687.86",rect,SYNTHETIC - replace with real data
+12,Monitor,height,3.541,31.5,31.397,synthetic_object_06,"871.31,571.31;1062.14,574.03;1064.34,685.67;870.08,687.86",rect,SYNTHETIC - replace with real data
+13,Cereal box,width,2.87,19.3,19.167,synthetic_object_07,"493.14,374.82;581.36,373.40;580.03,503.90;495.36,502.81",rect,SYNTHETIC - replace with real data
+14,Cereal box,height,2.87,28.5,28.696,synthetic_object_07,"493.14,374.82;581.36,373.40;580.03,503.90;495.36,502.81",rect,SYNTHETIC - replace with real data
+15,Picture frame,width,3.172,25.4,25.13,synthetic_object_08,"885.15,325.36;987.23,323.13;988.12,406.51;886.42,405.24",rect,SYNTHETIC - replace with real data
+16,Picture frame,height,3.172,20.3,20.012,synthetic_object_08,"885.15,325.36;987.23,323.13;988.12,406.51;886.42,405.24",rect,SYNTHETIC - replace with real data
+17,Whiteboard,width,2.428,90.0,90.133,synthetic_object_09,"554.39,454.99;1031.09,455.19;1031.81,773.38;554.08,774.23",rect,SYNTHETIC - replace with real data
+18,Whiteboard,height,2.428,60.0,60.008,synthetic_object_09,"554.39,454.99;1031.09,455.19;1031.81,773.38;554.08,774.23",rect,SYNTHETIC - replace with real data
+19,Tablet,width,2.901,17.9,17.582,synthetic_object_10,"670.09,460.92;747.26,462.45;748.19,570.42;669.87,573.76",rect,SYNTHETIC - replace with real data
+20,Tablet,height,2.901,24.8,24.895,synthetic_object_10,"670.09,460.92;747.26,462.45;748.19,570.42;669.87,573.76",rect,SYNTHETIC - replace with real data
