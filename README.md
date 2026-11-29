@@ -2,7 +2,7 @@
 
 Smartphone camera calibration, single-view measurement of real object dimensions with the perspective projection equations, a 20-measurement validation experiment, and the two-camera projection derivation, all runnable from the command line **and** from a web application.
 
-> **Author:** _your name_  **Panther ID:** _your id_  **Repo:** _https://github.com/&lt;you&gt;/&lt;repo&gt;_  **Live demo:** _https://&lt;your-app&gt;.onrender.com_
+> **Author:** _your name_  **Panther ID:** _your id_  **Repo:** https://github.com/MYShaikh/Module2  **Live demo:** https://csc8830-homework2.onrender.com (free tier: the first visit after idle takes ~30–60 s to wake)
 
 | Assignment part | Script (CLI) | Web app | Core code |
 |---|---|---|---|
@@ -127,7 +127,7 @@ The home page lists every assignment module; Module 2 has the four tabs describe
 
 ### Deploying (so the page is reachable from a link)
 
-* **Render.com** (free tier): New → Web Service → connect the GitHub repo → Runtime *Docker* (uses the included `Dockerfile`). Or Runtime *Python* with build command `pip install -r requirements-server.txt && python tests/test_synthetic.py --save-sample` and start command from `Procfile`.
+* **Render.com** (free tier, one click): [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MYShaikh/Module2) uses `render.yaml` (Docker runtime, free plan). Manually: New → Web Service → connect the GitHub repo → Runtime *Docker* (uses the included `Dockerfile`). Or Runtime *Python* with build command `pip install -r requirements-server.txt && python tests/test_synthetic.py --save-sample` and start command from `Procfile`.
 * **Railway / Fly.io / Cloud Run**: deploy the `Dockerfile` as is.
 * **PythonAnywhere**: point the WSGI file at `webapp.app:app` and install `requirements-server.txt`.
 
