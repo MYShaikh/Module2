@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import json
+import shutil
 import threading
 import uuid
 from pathlib import Path
@@ -26,6 +27,13 @@ CALIB_FILE = STATE / "calibration.json"
 VALID_FILE = STATE / "validation.json"
 SAMPLES = ROOT / "data" / "samples"
 UPLOADS.mkdir(parents=True, exist_ok=True)
+
+# The committed calibration of the phone used for the submission. Free hosts
+# (Render) wipe data/webapp_state/ on every restart, so seed the live state
+# from this file whenever no calibration is present.
+DEFAULT_CALIB = ROOT / "data" / "calibration.json"
+if not CALIB_FILE.exists() and DEFAULT_CALIB.exists():
+    shutil.copyfile(DEFAULT_CALIB, CALIB_FILE)
 
 bp = Blueprint("module2", __name__, template_folder="templates")
 _lock = threading.Lock()

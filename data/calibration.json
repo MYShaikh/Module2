@@ -1,0 +1,92 @@
+{
+  "camera_matrix": [
+    [
+      2993.096974037924,
+      0.0,
+      1091.700087670247
+    ],
+    [
+      0.0,
+      2999.1792260371676,
+      1907.560184772429
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "dist_coeffs": [
+    0.15235525466624228,
+    -0.47845489989968437,
+    -0.0074425326444368355,
+    -0.008265920253637198,
+    0.0
+  ],
+  "image_width": 2256,
+  "image_height": 4000,
+  "fx": 2993.096974037924,
+  "fy": 2999.1792260371676,
+  "cx": 1091.700087670247,
+  "cy": 1907.560184772429,
+  "fov_x_deg": 41.299558710921836,
+  "fov_y_deg": 67.39460760358254,
+  "rms_reprojection_error_px": 2.4577961694876658,
+  "mean_per_view_error_px": 2.338957601712488,
+  "per_view_errors_px": [
+    1.6915592324629671,
+    3.0003449165584297,
+    3.374727105419616,
+    1.829163667108883,
+    2.805585519745558,
+    1.3323651689794749
+  ],
+  "used_images": [
+    "1.jpeg",
+    "4.jpeg",
+    "7.jpeg",
+    "9.jpeg",
+    "10.jpeg",
+    "15.jpeg"
+  ],
+  "rejected_images": [
+    "2.jpeg (size 902x1600 differs from 2256x4000)",
+    "3.jpeg (size 902x1600 differs from 2256x4000)",
+    "5.jpeg (size 902x1600 differs from 2256x4000)",
+    "6.jpeg (size 902x1600 differs from 2256x4000)",
+    "8.jpeg (size 902x1600 differs from 2256x4000)",
+    "11.jpeg (size 902x1600 differs from 2256x4000)",
+    "12.jpeg (size 1600x902 differs from 2256x4000)",
+    "13.jpeg (size 902x1600 differs from 2256x4000)",
+    "14.jpeg (size 902x1600 differs from 2256x4000)",
+    "16.jpeg (size 902x1600 differs from 2256x4000)",
+    "17.jpeg (size 4000x2256 differs from 2256x4000)",
+    "18.jpeg (size 902x1600 differs from 2256x4000)",
+    "19.jpeg (size 1600x902 differs from 2256x4000)",
+    "20.jpeg (size 4000x2256 differs from 2256x4000)",
+    "21.jpeg (size 1600x902 differs from 2256x4000)",
+    "22.jpeg (size 4000x2256 differs from 2256x4000)",
+    "23.jpeg (size 1600x902 differs from 2256x4000)",
+    "24.jpeg (size 4000x2256 differs from 2256x4000)",
+    "25.jpeg (size 1600x902 differs from 2256x4000)",
+    "26.jpeg (size 1600x902 differs from 2256x4000)"
+  ],
+  "pattern_size_inner_corners": [
+    7,
+    7
+  ],
+  "square_size_mm": 20.64,
+  "created": "2026-11-30 00:58:21",
+  "std_deviation": {
+    "fx": 17.502612261239722,
+    "fy": 18.565428681206406,
+    "cx": 24.073632479599002,
+    "cy": 17.89375901112076,
+    "k1": 0.024222907579096793,
+    "k2": 0.14921892578676701,
+    "p1": 0.0025990724142435665,
+    "p2": 0.0034057998031316573,
+    "k3": 0.0
+  },
+  "source": "web upload"
+}
