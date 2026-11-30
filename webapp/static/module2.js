@@ -359,7 +359,7 @@
     el.hidden = false;
 
     const dims = r.mode === "rect" ? [["width", "True width (cm)"], ["height", "True height (cm)"]] : [["length", "True length (cm)"]];
-    $("truthFields").innerHTML = dims.map(([k, l]) => `<div><label for="truth_${k}">${l}</label><input type="number" id="truth_${k}" data-dim="${k}" step="0.01" min="0" required></div>`).join("");
+    $("truthFields").innerHTML = dims.map(([k, l]) => `<div><label for="truth_${k}">${l}</label><input type="number" id="truth_${k}" data-dim="${k}" step="any" min="0" required></div>`).join("");
     $("logForm").hidden = false; msg($("logMsg"), "");
   }
 
