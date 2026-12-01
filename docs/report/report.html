@@ -1,0 +1,266 @@
+<!doctype html><html><head><meta charset="utf-8"><title>CSc 8830 Module 2 Report - Mohammad Yusuf I Shaikh</title>
+<style>
+@font-face { font-family: Plex; font-weight: 400; src: url("../../webapp/static/vendor/fonts/ibm-plex-sans-latin-400-normal.woff2"); }
+@font-face { font-family: Plex; font-weight: 500; src: url("../../webapp/static/vendor/fonts/ibm-plex-sans-latin-500-normal.woff2"); }
+@font-face { font-family: Plex; font-weight: 600; src: url("../../webapp/static/vendor/fonts/ibm-plex-sans-latin-600-normal.woff2"); }
+@font-face { font-family: PlexSerif; font-weight: 400; src: url("../../webapp/static/vendor/fonts/ibm-plex-serif-latin-400-normal.woff2"); }
+@font-face { font-family: PlexSerif; font-weight: 600; src: url("../../webapp/static/vendor/fonts/ibm-plex-serif-latin-600-normal.woff2"); }
+@font-face { font-family: PlexSerif; font-style: italic; src: url("../../webapp/static/vendor/fonts/ibm-plex-serif-latin-400-italic.woff2"); }
+@page { size: Letter; margin: 18mm 17mm 18mm 17mm;
+  @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 8.5pt Plex, sans-serif; color: #6b7682; }
+  @bottom-left { content: "CSc 8830 Module 2"; font: 8.5pt Plex, sans-serif; color: #6b7682; } }
+@page :first { @bottom-left { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 10.2pt/1.5 PlexSerif, Georgia, serif; color: #1d2b3a; margin: 0; }
+h1, h2, h3, h4, th, .label, .meta, figcaption, .kpi { font-family: Plex, sans-serif; }
+h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 6pt; font-weight: 600; }
+h2 { font-size: 14.5pt; margin: 22pt 0 6pt; font-weight: 600; border-bottom: 1.5px solid #1d2b3a; padding-bottom: 3pt;
+     break-after: avoid; }
+h3 { font-size: 11.2pt; margin: 14pt 0 4pt; font-weight: 600; color: #0f7c7a; break-after: avoid; }
+h4 { font-size: 10.2pt; margin: 10pt 0 3pt; font-weight: 600; break-after: avoid; }
+p { margin: 0 0 7pt; }
+a { color: #0f7c7a; text-decoration: none; }
+code { font: 8.8pt Consolas, "Courier New", monospace; background: #eef2f4; padding: 0 2pt; border-radius: 2px; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9pt; break-inside: auto; }
+th { text-align: left; font-weight: 600; font-size: 8.6pt; color: #4b5866;
+     border-bottom: 1.2px solid #1d2b3a; padding: 3pt 5pt; }
+td { border-bottom: 0.6px solid #d5dbe0; padding: 2.6pt 5pt; vertical-align: top; }
+tr { break-inside: avoid; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; font-family: Plex, sans-serif; }
+.neg { color: #c2362b; } .pos { color: #0f6a3a; }
+figure { margin: 6pt 0 12pt; break-inside: avoid; }
+figure img { display: block; max-width: 100%; margin: 0 auto; border: 0.5px solid #c9d1d7; }
+figcaption { font-size: 8.6pt; color: #4b5866; margin-top: 4pt; line-height: 1.4; }
+.cover { border-left: 5px solid #0f7c7a; padding: 2pt 0 2pt 14pt; margin: 8pt 0 16pt; }
+.meta { font-size: 10pt; color: #33414f; }
+.meta td { border: none; padding: 1.5pt 12pt 1.5pt 0; font-size: 10pt; }
+.meta td:first-child { color: #6b7682; width: 25%; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7pt; margin: 6pt 0 12pt; break-inside: avoid; }
+.kpi { border: 1px solid #d5dbe0; border-top: 3px solid #0f7c7a; padding: 5pt 7pt; }
+.kpi b { display: block; font-size: 15pt; font-weight: 600; color: #1d2b3a; }
+.kpi span { font-size: 8pt; color: #4b5866; text-transform: uppercase; letter-spacing: .03em; }
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt; }
+.grid5 figure { margin: 0 0 6pt; }
+.grid5 figcaption { font-size: 7.6pt; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.note { background: #f1f6f6; border-left: 3px solid #0f7c7a; padding: 6pt 9pt; margin: 6pt 0 10pt; font-size: 9.4pt; break-inside: avoid; }
+.pagebreak { break-before: page; }
+.mjx { overflow: hidden; }
+mjx-container[display="true"] { margin: 6pt 0 !important; display: block; break-inside: avoid; page-break-inside: avoid; }
+mjx-container svg path, mjx-container svg use { stroke: none !important; stroke-width: 0 !important; }
+#theory h1 { font-size: 14.5pt; border-bottom: 1.5px solid #1d2b3a; padding-bottom: 3pt; margin-top: 0; }
+#theory h2 { font-size: 11.2pt; color: #0f7c7a; border: none; margin: 14pt 0 4pt; padding: 0; }
+#theory h3 { font-size: 10.2pt; color: #1d2b3a; }
+#theory table { font-size: 8.6pt; }
+#theory pre { font-size: 8pt; background: #eef2f4; padding: 6pt; white-space: pre-wrap; }
+ul, ol { margin: 0 0 7pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+</style>
+<script>window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'global' }, startup: { typeset: false } };</script>
+<script src="../../webapp/static/vendor/tex-svg-full.js"></script>
+<script src="../../webapp/static/vendor/marked.min.js"></script>
+</head><body>
+
+<div class="cover">
+  <div class="meta" style="text-transform:uppercase;letter-spacing:.06em;font-size:8.6pt;color:#0f7c7a;font-weight:600">CSc 8830 Computer Vision · Module 2 Assignment</div>
+  <h1>Smartphone camera calibration, single-view measurement and two-camera geometry</h1>
+  <table class="meta"><tbody>
+    <tr><td>Student</td><td><b>Mohammad Yusuf I Shaikh</b></td></tr>
+    <tr><td>Panther ID</td><td>002823136</td></tr>
+    <tr><td>Camera</td><td>Google Pixel 10, main (1×) rear camera, 2256×4000 px portrait photos</td></tr>
+    <tr><td>Date</td><td>November 30, 2026</td></tr>
+    <tr><td>GitHub repository</td><td><a href='https://github.com/MYShaikh/Module2'>https://github.com/MYShaikh/Module2</a></td></tr><tr><td>Live web application</td><td><a href='https://csc8830-homework2.onrender.com'>https://csc8830-homework2.onrender.com</a></td></tr>
+  </tbody></table>
+</div>
+
+<p><b>Summary.</b> The Google Pixel 10 camera was calibrated with OpenCV from 6 checkerboard photos
+(RMS reprojection error 2.46 px, $f_x = 2993.1$ px, $f_y = 2999.2$ px).
+A Python script back-projects four clicked corners of an object through the calibrated pinhole model to obtain its
+real width and height. In a validation experiment, 20 dimensions of 10 objects photographed from
+2.1336 m (7 ft) were measured with a mean absolute percentage error of <b>5.61 %</b>
+(MAE 0.67 cm, RMSE 0.76 cm). The errors are mostly a consistent
+under-estimate (mean -4.8 %), which points to a scale error rather than random clicking noise;
+the likely causes are analysed in Section 3.4. The Theory section derives the relation between the image coordinates
+of a point in a static camera and an oblique second camera, and every equation is verified numerically.</p>
+
+<table><thead><tr><th>Assignment part</th><th>Script (in the repository)</th><th>Web app tab</th><th>Report section</th></tr></thead><tbody>
+<tr><td>Step 1: camera calibration</td><td><code>scripts/step1_calibrate.py</code></td><td>1 Calibrate</td><td>1</td></tr>
+<tr><td>Step 2: real-world 2D dimensions</td><td><code>scripts/step2_measure.py</code></td><td>2 Measure</td><td>2</td></tr>
+<tr><td>Step 3: validation, 20 measurements &gt; 2 m</td><td><code>scripts/step3_validate.py</code></td><td>3 Validate</td><td>3</td></tr>
+<tr><td>Theory: two-camera relation</td><td><code>cvcore/stereo_theory.py</code>, <code>docs/theory.md</code></td><td>Theory</td><td>4</td></tr>
+</tbody></table>
+<p class="meta" style="font-size:9pt">The shared computer-vision code is in <code>cvcore/</code>; the command-line scripts and the web
+application call the same functions, so both give identical numbers. The demo video is uploaded with this PDF.</p>
+
+<!-- ======================================================================= -->
+<h2>1 &nbsp;Step 1: Camera calibration</h2>
+<h3>1.1 Procedure</h3>
+<ol>
+<li>A checkerboard with 8×8 squares (7×7 inner corners) was printed and its square size measured
+with a ruler: <b>20.64 mm</b>.</li>
+<li>The board was photographed with the main camera of the Google Pixel 10 from different distances and angles,
+in different parts of the frame (no zoom, no portrait mode).</li>
+<li>Each photo is loaded upright (EXIF rotation applied). <code>cv2.findChessboardCornersSB</code> finds the inner corners
+on a downscaled copy; they are refined with <code>cv2.cornerSubPix</code> on the full-resolution image.</li>
+<li><code>cv2.calibrateCamera</code> (Zhang's method) estimates the intrinsic matrix $K$ and the distortion coefficients
+$[k_1, k_2, p_1, p_2, k_3]$ by minimising the reprojection error over all corners of all views.</li>
+</ol>
+<p>6 photos at the full 2256×4000 resolution were used. 20 other photos were excluded automatically because
+they had been saved at a reduced size (902×1600) or in landscape orientation: one calibration must use a single pixel grid.
+With only 6 views, the high-order radial term was fixed ($k_3 = 0$, option <i>Fix k3</i>) to avoid over-fitting.</p>
+
+<h3>1.2 Results</h3>
+$$K = \begin{pmatrix} f_x & 0 & c_x \\ 0 & f_y & c_y \\ 0 & 0 & 1 \end{pmatrix}
+ = \begin{pmatrix} 2993.10 & 0 & 1091.70 \\ 0 & 2999.18 & 1907.56 \\ 0 & 0 & 1 \end{pmatrix}\ \text{px}$$
+<table><thead><tr><th>Parameter</th><th class=n>Value</th><th class=n>Std. deviation</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>$f_x$, $f_y$</td><td class=n>2993.10, 2999.18 px</td><td class=n>17.5, 18.6 px</td><td>focal length in pixel units</td></tr>
+<tr><td>$c_x$, $c_y$</td><td class=n>1091.70, 1907.56 px</td><td class=n>24.1, 17.9 px</td><td>principal point (image centre is 1128, 2000)</td></tr>
+<tr><td>$k_1$, $k_2$, $k_3$</td><td class=n>+0.1524, -0.4785, +0.0000</td><td class=n>0.0242, 0.1492, fixed</td><td>radial distortion</td></tr>
+<tr><td>$p_1$, $p_2$</td><td class=n>-0.00744, -0.00827</td><td class=n>0.0026, 0.0034</td><td>tangential distortion</td></tr>
+<tr><td>Field of view</td><td class=n>41.3° × 67.4°</td><td></td><td>horizontal × vertical</td></tr>
+<tr><td>RMS reprojection error</td><td class=n>2.458 px</td><td></td><td>over 6 views × 49 corners</td></tr>
+</tbody></table>
+
+<figure><img src="assets/calib_corners.jpg" style="max-height:270px"><figcaption><b>Figure 1.</b> Detected inner corners on
+calibration photo <code>1.jpeg</code> (7×7 corners, drawn row by row).</figcaption></figure>
+<figure><img src="assets/calib_undistort.jpg" style="max-height:270px"><figcaption><b>Figure 2.</b> The same photo before and after
+removing lens distortion with the estimated coefficients.</figcaption></figure>
+<figure><img src="assets/calib_errors.png" style="width:78%"><figcaption><b>Figure 3.</b> RMS reprojection error of each calibration view.</figcaption></figure>
+
+<div class="note"><b>Assessment.</b> The RMS error of 2.46 px is higher than the ≈1 px usually reached with a
+phone. The main reasons are the small number of usable views (6), a board printed on paper that was not perfectly flat,
+and some photos taken at steep angles. The uncertainty of $f_x$ is about ±18 px
+(±0.6 %), which by itself changes measured lengths by the same percentage.</div>
+
+<!-- ======================================================================= -->
+<h2>2 &nbsp;Step 2: Measuring real-world 2D dimensions</h2>
+<h3>2.1 Perspective projection and its inverse</h3>
+<p>A point $(X, Y, Z)$ in camera coordinates (metres, $Z$ along the optical axis) projects to the ideal (undistorted) pixel</p>
+$$u = f_x \frac{X}{Z} + c_x, \qquad v = f_y \frac{Y}{Z} + c_y .$$
+<p>One image cannot give $Z$, so the distance from the camera to the object is measured with a tape measure. For an object
+whose measured face is flat and parallel to the image plane, every point of that face has the same depth $Z$, and the
+projection can be inverted:</p>
+$$X = Z\,\frac{u - c_x}{f_x}, \qquad Y = Z\,\frac{v - c_y}{f_y} .$$
+<p>The script (<code>scripts/step2_measure.py</code>, also the <i>Measure</i> tab of the web app):</p>
+<ol>
+<li>loads the photo upright; if its resolution differs from the calibration but the aspect ratio is the same, $K$ is
+scaled accordingly (a rotated photo is refused);</li>
+<li>takes the four clicked corners TL, TR, BR, BL;</li>
+<li>removes lens distortion and normalises them with <code>cv2.undistortPoints</code>, giving
+$x = (u - c_x)/f_x$ and $y = (v - c_y)/f_y$ of the ideal pinhole camera;</li>
+<li>back-projects them to $P = (xZ, yZ, Z)$;</li>
+<li>reports width = mean(|TL TR|, |BL BR|) and height = mean(|TL BL|, |TR BR|). The difference between opposite
+edges is shown as a tilt warning, and a Monte-Carlo run (±1 cm distance, ±2 px clicks) gives the ± uncertainty.</li>
+</ol>
+
+<h3>2.2 Worked example: Mouse Box</h3>
+<figure><img src="assets/worked_example.jpg" style="max-height:250px"><figcaption><b>Figure 4.</b> Left: the full 2256×4000 photo taken from
+2.1336 m, with the object boxed in red. Right: a magnified view of the four clicked corners.
+At this distance the object covers only about 159×234 pixels.</figcaption></figure>
+<table><thead><tr><th>Corner</th><th class=n>u (px)</th><th class=n>v (px)</th><th class=n>(u−c<sub>x</sub>)/f<sub>x</sub></th>
+<th class=n>(v−c<sub>y</sub>)/f<sub>y</sub></th><th class=n>x undist.</th><th class=n>y undist.</th><th class=n>X (cm)</th><th class=n>Y (cm)</th></tr></thead>
+<tbody><tr><td>TL</td><td class=n>849.58</td><td class=n>1735.48</td><td class=n>-0.08089</td><td class=n>-0.05738</td><td class=n>-0.08052</td><td class=n>-0.05710</td><td class=n>-17.18</td><td class=n>-12.18</td></tr><tr><td>TR</td><td class=n>1010.32</td><td class=n>1735.48</td><td class=n>-0.02719</td><td class=n>-0.05738</td><td class=n>-0.02710</td><td class=n>-0.05724</td><td class=n>-5.78</td><td class=n>-12.21</td></tr><tr><td>BR</td><td class=n>1010.32</td><td class=n>1970.85</td><td class=n>-0.02719</td><td class=n>+0.02110</td><td class=n>-0.02717</td><td class=n>+0.02110</td><td class=n>-5.80</td><td class=n>+4.50</td></tr><tr><td>BL</td><td class=n>852.45</td><td class=n>1967.98</td><td class=n>-0.07993</td><td class=n>+0.02015</td><td class=n>-0.07972</td><td class=n>+0.02015</td><td class=n>-17.01</td><td class=n>+4.30</td></tr></tbody></table>
+<p>With $Z = 2.1336$ m, $f_x = 2993.10$, $f_y = 2999.18$, $c_x = 1091.70$, $c_y = 1907.56$:
+edges top 11.40 cm, bottom 11.21 cm, left 16.48 cm, right 16.71 cm, so</p>
+$$W = \tfrac12(11.40 + 11.21) = 11.30\ \text{cm}, \qquad
+  H = \tfrac12(16.48 + 16.71) = 16.60\ \text{cm}$$
+<p>compared with ruler values of 12.00 cm × 17.78 cm. The plain pinhole formula
+$W \approx Z\,\ell_{px}/f$ gives 11.35 × 16.66 cm, so lens
+distortion matters little here because the object is near the image centre. The estimated uncertainty is
+±0.15 cm (width) and ±0.17 cm (height).</p>
+
+<!-- ======================================================================= -->
+<h2>3 &nbsp;Step 3: Validation experiment</h2>
+<h3>3.1 Setup</h3>
+<ul>
+<li><b>Objects:</b> 10 rectangular objects; the width and the height of each were measured, giving
+<b>20 measurements</b>.</li>
+<li><b>Distance:</b> 2.1336 m (7 ft) between the camera lens and the object's front face, measured with a tape measure
+(more than the required 2 m). The phone was pointed straight at each object so that its face was roughly parallel to the sensor.</li>
+<li><b>Ground truth:</b> each dimension measured with a ruler.</li>
+<li><b>Measurement:</b> the four corners were clicked in the web app (same code as <code>step2_measure.py</code>) and each result
+was logged with its ground truth; the log (<code>data/validation.csv</code>) also stores the clicked pixels, so every value can be
+recomputed. Statistics and plots come from <code>scripts/step3_validate.py</code>.</li>
+</ul>
+<div class="grid5"><figure><img src='assets/object_01.jpg'><figcaption><b>Book</b><br>W 14.92 / 15.87 cm<br>H 21.94 / 23.50 cm</figcaption></figure><figure><img src='assets/object_02.jpg'><figcaption><b>Pixel 6a phone box</b><br>W 7.56 / 7.93 cm<br>H 15.01 / 15.87 cm</figcaption></figure><figure><img src='assets/object_03.jpg'><figcaption><b>Mouse Box</b><br>W 11.31 / 12.00 cm<br>H 16.62 / 17.78 cm</figcaption></figure><figure><img src='assets/object_04.jpg'><figcaption><b>Phone 10 box</b><br>W 15.33 / 16.20 cm<br>H 7.36 / 7.93 cm</figcaption></figure><figure><img src='assets/object_05.jpg'><figcaption><b>Raspberry Pi case</b><br>W 9.62 / 10.16 cm<br>H 6.64 / 6.98 cm</figcaption></figure><figure><img src='assets/object_06.jpg'><figcaption><b>Raspberry Pi charger</b><br>W 8.59 / 9.53 cm<br>H 8.97 / 8.90 cm</figcaption></figure><figure><img src='assets/object_07.jpg'><figcaption><b>Raspberry Pi Mouse</b><br>W 10.86 / 11.43 cm<br>H 6.96 / 7.62 cm</figcaption></figure><figure><img src='assets/object_08.jpg'><figcaption><b>Pokemon card box</b><br>W 6.96 / 6.98 cm<br>H 11.11 / 12.00 cm</figcaption></figure><figure><img src='assets/object_09.jpg'><figcaption><b>ProBox</b><br>W 7.90 / 8.25 cm<br>H 14.33 / 13.33 cm</figcaption></figure><figure><img src='assets/object_10.jpg'><figcaption><b>Socket</b><br>W 9.02 / 9.52 cm<br>H 8.70 / 9.20 cm</figcaption></figure></div>
+<p class="meta" style="font-size:8.6pt;margin-top:-2pt"><b>Figure 5.</b> Every measured object with the four clicked corners (crops of the original photos).
+Values are measured / true.</p>
+
+<h3>3.2 All measurements</h3>
+<table><thead><tr><th class=n>#</th><th>Object</th><th>Dimension</th><th class=n>Distance (m)</th><th class=n>True (cm)</th><th class=n>Measured (cm)</th><th class=n>Error (cm)</th><th class=n>Error (%)</th></tr></thead><tbody><tr><td class=n>1</td><td>Book</td><td>width</td><td class=n>2.1336</td><td class=n>15.87</td><td class=n>14.92</td><td class='n neg'>-0.95</td><td class='n neg'>-5.97</td></tr><tr><td class=n>2</td><td>Book</td><td>height</td><td class=n>2.1336</td><td class=n>23.50</td><td class=n>21.94</td><td class='n neg'>-1.56</td><td class='n neg'>-6.64</td></tr><tr><td class=n>3</td><td>Pixel 6a phone box</td><td>width</td><td class=n>2.1336</td><td class=n>7.93</td><td class=n>7.56</td><td class='n neg'>-0.37</td><td class='n neg'>-4.62</td></tr><tr><td class=n>4</td><td>Pixel 6a phone box</td><td>height</td><td class=n>2.1336</td><td class=n>15.87</td><td class=n>15.01</td><td class='n neg'>-0.86</td><td class='n neg'>-5.40</td></tr><tr><td class=n>5</td><td>Mouse Box</td><td>width</td><td class=n>2.1336</td><td class=n>12.00</td><td class=n>11.31</td><td class='n neg'>-0.69</td><td class='n neg'>-5.77</td></tr><tr><td class=n>6</td><td>Mouse Box</td><td>height</td><td class=n>2.1336</td><td class=n>17.78</td><td class=n>16.62</td><td class='n neg'>-1.16</td><td class='n neg'>-6.51</td></tr><tr><td class=n>7</td><td>Phone 10 box</td><td>width</td><td class=n>2.1336</td><td class=n>16.20</td><td class=n>15.33</td><td class='n neg'>-0.87</td><td class='n neg'>-5.36</td></tr><tr><td class=n>8</td><td>Phone 10 box</td><td>height</td><td class=n>2.1336</td><td class=n>7.93</td><td class=n>7.36</td><td class='n neg'>-0.57</td><td class='n neg'>-7.15</td></tr><tr><td class=n>9</td><td>Raspberry Pi case</td><td>width</td><td class=n>2.1336</td><td class=n>10.16</td><td class=n>9.62</td><td class='n neg'>-0.54</td><td class='n neg'>-5.33</td></tr><tr><td class=n>10</td><td>Raspberry Pi case</td><td>height</td><td class=n>2.1336</td><td class=n>6.98</td><td class=n>6.64</td><td class='n neg'>-0.34</td><td class='n neg'>-4.80</td></tr><tr><td class=n>11</td><td>Raspberry Pi charger</td><td>width</td><td class=n>2.1336</td><td class=n>9.53</td><td class=n>8.59</td><td class='n neg'>-0.94</td><td class='n neg'>-9.92</td></tr><tr><td class=n>12</td><td>Raspberry pi charger</td><td>height</td><td class=n>2.1336</td><td class=n>8.90</td><td class=n>8.97</td><td class='n pos'>+0.07</td><td class='n pos'>+0.80</td></tr><tr><td class=n>13</td><td>Raspberry Pi Mouse</td><td>width</td><td class=n>2.1336</td><td class=n>11.43</td><td class=n>10.86</td><td class='n neg'>-0.57</td><td class='n neg'>-5.03</td></tr><tr><td class=n>14</td><td>Raspberry Pi Mouse</td><td>height</td><td class=n>2.1336</td><td class=n>7.62</td><td class=n>6.96</td><td class='n neg'>-0.66</td><td class='n neg'>-8.67</td></tr><tr><td class=n>15</td><td>Pokemon card box</td><td>width</td><td class=n>2.1336</td><td class=n>6.98</td><td class=n>6.96</td><td class='n neg'>-0.02</td><td class='n neg'>-0.33</td></tr><tr><td class=n>16</td><td>Pokemon card box</td><td>height</td><td class=n>2.1336</td><td class=n>12.00</td><td class=n>11.11</td><td class='n neg'>-0.89</td><td class='n neg'>-7.43</td></tr><tr><td class=n>17</td><td>ProBox</td><td>width</td><td class=n>2.1336</td><td class=n>8.25</td><td class=n>7.90</td><td class='n neg'>-0.35</td><td class='n neg'>-4.24</td></tr><tr><td class=n>18</td><td>ProBox</td><td>height</td><td class=n>2.1336</td><td class=n>13.33</td><td class=n>14.33</td><td class='n pos'>+1.00</td><td class='n pos'>+7.53</td></tr><tr><td class=n>19</td><td>Socket</td><td>width</td><td class=n>2.1336</td><td class=n>9.52</td><td class=n>9.02</td><td class='n neg'>-0.50</td><td class='n neg'>-5.27</td></tr><tr><td class=n>20</td><td>Socket</td><td>height</td><td class=n>2.1336</td><td class=n>9.20</td><td class=n>8.70</td><td class='n neg'>-0.50</td><td class='n neg'>-5.40</td></tr></tbody></table>
+
+<h3>3.3 Error statistics</h3>
+<div class="kpis">
+  <div class="kpi"><b>5.61 %</b><span>Mean abs. % error</span></div>
+  <div class="kpi"><b>0.67 cm</b><span>Mean abs. error</span></div>
+  <div class="kpi"><b>0.76 cm</b><span>RMSE</span></div>
+  <div class="kpi"><b>-4.78 %</b><span>Mean signed error (bias)</span></div>
+</div>
+<table><tbody><tr><td>Number of measurements</td><td class=n>20</td></tr><tr><td>Mean error (bias)</td><td class=n>-0.563 cm &nbsp; (95% CI -0.809 to -0.317 cm)</td></tr><tr><td>Standard deviation of error</td><td class=n>0.526 cm</td></tr><tr><td>Mean absolute error (MAE)</td><td class=n>0.671 cm</td></tr><tr><td>Root-mean-square error (RMSE)</td><td class=n>0.761 cm</td></tr><tr><td>Median / maximum absolute error</td><td class=n>0.618 cm / 1.560 cm</td></tr><tr><td>Mean absolute percentage error (MAPE)</td><td class=n>5.61 %</td></tr><tr><td>Mean relative error ± std</td><td class=n>-4.78 % ± 3.75 %</td></tr><tr><td>Maximum absolute relative error</td><td class=n>9.92 %</td></tr><tr><td>Within 1 % / 2 % / 5 % of truth</td><td class=n>2 / 2 / 5 of 20</td></tr><tr><td>Linear fit measured = a·true + b</td><td class=n>a = 0.9360, b = +0.177 cm, R² = 0.9882</td></tr><tr><td>Pearson correlation r</td><td class=n>0.9941</td></tr></tbody></table>
+<div class="two">
+<figure><img src="assets/measured_vs_true.png"><figcaption><b>Figure 6.</b> Measured vs. true dimension with the ideal line $y = x$.</figcaption></figure>
+<figure><img src="assets/error_hist.png"><figcaption><b>Figure 7.</b> Distribution of the relative errors.</figcaption></figure>
+</div>
+<figure><img src="assets/errors.png" style="width:78%"><figcaption><b>Figure 8.</b> Signed error of each measurement in cm and in %.</figcaption></figure>
+
+<h3>3.4 Discussion</h3>
+<p><b>The error is mostly systematic.</b> 18 of the 20 measurements are too small, the mean
+relative error is -4.78 % (95 % CI of the mean error in cm entirely below zero) and the fit slope is
+$a = 0.936$ with $R^2 = 0.988$: the measurements are proportional to the truth but about
+6 % too small. A proportional error comes from the scale factor $Z/f$ of the back-projection,
+not from clicking (click errors would be random and would not depend on size). Possible causes, roughly in order of likelihood:</p>
+<ol>
+<li><b>Focus distance (focus breathing).</b> The calibration photos were taken with the board at arm's length, the validation
+photos at 2.1 m. When a phone lens focuses closer, the image distance and therefore the effective focal length in
+pixels increase. Using the close-focus $f$ for distant objects makes $X = Z(u - c_x)/f$ too small, which matches the sign
+of the observed error.</li>
+<li><b>Calibration quality.</b> Only 6 views with an RMS error of 2.46 px were usable;
+$f$ is less certain than with 15–25 good views.</li>
+<li><b>Distance reference.</b> A 5 % error at 2.13 m corresponds to about 11 cm. The depth in the model is
+measured from the camera's optical centre (inside the phone) to the object's front face; small offsets in where the tape starts
+and ends add a scale error.</li>
+</ol>
+<p><b>Random part.</b> After the bias, the spread is ±3.8 % (std of the relative error). It comes
+from the small image size of the objects (around 100–200 px at this distance, so a 2 px click error is already 1–2 %), from
+rounded or soft box edges, and from objects not exactly parallel to the sensor. The two clear outliers fit this:
+the Raspberry Pi charger (width -9.9 %, height +0.8 %) is not a sharp rectangle,
+and the ProBox height (+7.5 %) is the only large over-estimate, which suggests a tilted box or a
+corner clicked outside the edge.</p>
+<p><b>Improvements.</b> Calibrate with 15–25 sharp views and the same focus as the measurement photos (focus locked at about
+2 m, or a board large enough to be photographed from several metres); use a tripod and a laser distance meter; photograph
+larger objects or move the camera closer than ≈2 m when allowed. No correction factor was applied: fitting one to these 20
+values and then reporting the same 20 values would hide the real error.</p>
+
+<!-- ======================================================================= -->
+<div class="pagebreak"></div>
+<div id="theory"></div>
+<h3>Numerical verification of the derivation</h3>
+<p><code>python -m cvcore.stereo_theory</code> (and <i>Run the check</i> on the Theory tab) builds a random oblique two-camera
+rig (yaw 30°, pitch 5°, roll 3°, baseline ≈0.83 m), projects 50 random points into both cameras and checks every
+equation above. All errors are at floating-point round-off level:</p>
+<table><thead><tr><th>Check</th><th class=n>Max. error</th></tr></thead><tbody><tr><td>Point transfer x₂ from x₁ and Z₁ (max pixel error)</td><td class=n>1.4e-12</td></tr><tr><td>Depth Z₂ predicted by the third row (max error, m)</td><td class=n>8.9e-16</td></tr><tr><td>Distance of x₂ from its epipolar line F x₁ (max px)</td><td class=n>1.7e-12</td></tr><tr><td>Derived F vs. OpenCV 8-point F (Frobenius distance)</td><td class=n>5.9e-10</td></tr><tr><td>Triangulated P vs. true P (max error, m)</td><td class=n>3.2e-14</td></tr><tr><td>Special case t = 0: homography K₂RK₁⁻¹ (max px)</td><td class=n>6.4e-13</td></tr><tr><td>Special case planar scene: plane homography (max px)</td><td class=n>2.7e-12</td></tr></tbody></table>
+
+<!-- ======================================================================= -->
+<h2>5 &nbsp;Repository and web application</h2>
+<p>All code is in <a href="https://github.com/MYShaikh/Module2">https://github.com/MYShaikh/Module2</a>, with a README for the repository and a usage block at the top
+of every script (<code>python scripts/&lt;name&gt;.py -h</code>). The web application at <a href="https://csc8830-homework2.onrender.com">https://csc8830-homework2.onrender.com</a>
+has a home page that lists the course assignments; the Module 2 page has the tabs Calibrate, Measure, Validate and Theory,
+which run the same <code>cvcore</code> functions as the scripts. <code>tests/test_synthetic.py</code> checks the whole
+pipeline end to end on a synthetic camera with known parameters.</p>
+
+<script>
+(async () => {
+  const md = "# Theory: one point seen by a static camera and an oblique second camera\n\n**Problem.** A point $P = (X, Y, Z)$ lies in the field of view of two cameras. Camera 1 is static. Camera 2 is placed some distance away (the baseline) and rotated obliquely with respect to camera 1. Derive how the image coordinates $(u_1, v_1)$ of $P$ in camera 1 relate to its image coordinates $(u_2, v_2)$ in camera 2, and state which quantities are fixed parameters, which are variables, and how each is obtained.\n\n## 1. Assumptions and why they are reasonable\n\n| # | Assumption | Justification |\n|---|-------------------------------------|------------------------------------------------------------|\n| A1 | Each camera follows the pinhole model once lens distortion is removed. | Step 1 calibration estimates the distortion coefficients; `cv2.undistortPoints` maps measured pixels to ideal pinhole pixels, so every equation below is applied to undistorted coordinates. |\n| A2 | The world frame is the frame of camera 1: origin at its optical centre, $Z$ along its optical axis, $X$ right, $Y$ down. | Camera 1 is static, so it is the natural reference. Any other world frame only adds one more fixed rigid transform. |\n| A3 | Both cameras are rigid bodies whose relative pose $(R, \\mathbf t)$ does not change while the images are taken. | Camera 2 is \"situated at a certain distance and orientation\", that is, fixed. If it moved, $(R, \\mathbf t)$ would simply become functions of time. |\n| A4 | Intrinsics do not change during capture: fixed zoom, focus locked, same resolution. | Changing zoom or focus changes the focal length; phones allow focus/exposure lock. |\n| A5 | $P$ is in front of both cameras: $Z_1 > 0$ and $Z_2 > 0$. | Stated in the problem ($P$ is in both fields of view). |\n| A6 | Pixel axes are perpendicular (skew $s = 0$). | True for all modern sensors; OpenCV calibration assumes it by default. Skew is kept in $K$ below for generality. |\n| A7 | Both images are taken at the same instant or the scene is static. | Otherwise the two images see different positions of $P$. |\n| A8 | All lengths share one unit (metres). | Keeps $\\mathbf t$, $P$ and depths consistent. |\n\n## 2. Symbols\n\n| Symbol | Meaning | Kind |\n|--------------------------|------------------------------------------------------|--------------------|\n| $P_1 = (X, Y, Z)^\\top$ | the point in camera-1 (world) coordinates | variable (per point) |\n| $P_2 = (X_2, Y_2, Z_2)^\\top$ | the same point in camera-2 coordinates | variable (per point) |\n| $\\tilde{\\mathbf x}_i = (u_i, v_i, 1)^\\top$ | homogeneous pixel coordinates in camera $i$ | variable, measured |\n| $Z_1 = Z,\\; Z_2$ | depth of $P$ along each optical axis | variable, unknown scalar |\n| $K_i$ | intrinsic matrix of camera $i$ | static parameter |\n| $\\mathbf d_i$ | lens distortion coefficients of camera $i$ | static parameter |\n| $R$ | $3\\times3$ rotation from camera-1 axes to camera-2 axes | static parameter |\n| $\\mathbf t$ | translation, camera-1 origin expressed in camera 2 | static parameter |\n| $C_2 = -R^\\top \\mathbf t$ | centre of camera 2 in camera-1 coordinates; $\\lVert C_2 \\rVert$ is the baseline | static (derived) |\n\nThe intrinsic matrix of camera $i$ is\n\n$$\nK_i = \\begin{pmatrix} f_{x,i} & s_i & c_{x,i} \\\\ 0 & f_{y,i} & c_{y,i} \\\\ 0 & 0 & 1 \\end{pmatrix},\n\\qquad f_{x,i} = \\frac{f_i}{p_x},\\; f_{y,i} = \\frac{f_i}{p_y}\n$$\n\nwhere $f_i$ is the focal length in millimetres, $p_x, p_y$ are the pixel pitches, $(c_{x,i}, c_{y,i})$ is the principal point and $s_i$ the skew (0 by A6).\n\n## 3. Projection into camera 1\n\nCamera 1 sits at the origin with identity orientation, so by perspective projection\n\n$$\nu_1 = f_{x,1}\\frac{X}{Z} + s_1\\frac{Y}{Z} + c_{x,1}, \\qquad v_1 = f_{y,1}\\frac{Y}{Z} + c_{y,1}.\n$$\n\nIn homogeneous form, with $Z_1 = Z$:\n\n$$\nZ_1\\,\\tilde{\\mathbf x}_1 = K_1 P_1 . \\tag{1}\n$$\n\n$K_1$ is upper triangular with non-zero diagonal, hence invertible. Solving (1) for the point gives the **back-projection ray** of pixel $\\tilde{\\mathbf x}_1$:\n\n$$\nP_1 = Z_1\\, K_1^{-1}\\tilde{\\mathbf x}_1 . \\tag{2}\n$$\n\nOne image fixes only the ray through the camera centre; the position along it (the depth $Z_1$) is unknown. This is why one camera alone needs extra information, such as the measured distance used in Step 2.\n\n## 4. Rigid motion to camera 2 (oblique pose)\n\nCamera 2 is translated by the baseline and rotated. A rotation can be written as yaw $\\psi$ about $Y$, pitch $\\theta$ about $X$ and roll $\\phi$ about $Z$:\n\n$$\nR = R_z(\\phi)\\,R_x(\\theta)\\,R_y(\\psi), \\qquad\nR_y(\\psi) = \\begin{pmatrix} \\cos\\psi & 0 & \\sin\\psi \\\\ 0 & 1 & 0 \\\\ -\\sin\\psi & 0 & \\cos\\psi \\end{pmatrix}\n$$\n\nand similarly for $R_x$ and $R_z$. $R$ is orthonormal: $R^\\top R = I$, $\\det R = 1$. If camera 2's centre is at $C_2$ in camera-1 coordinates, a point's camera-2 coordinates are $P_2 = R\\,(P_1 - C_2)$, which we write as\n\n$$\nP_2 = R\\,P_1 + \\mathbf t, \\qquad \\mathbf t = -R\\,C_2 . \\tag{3}\n$$\n\n## 5. Projection into camera 2\n\nApplying the pinhole model of camera 2 to $P_2$:\n\n$$\nZ_2\\,\\tilde{\\mathbf x}_2 = K_2 P_2 = K_2 \\left(R\\,P_1 + \\mathbf t\\right). \\tag{4}\n$$\n\n## 6. The relationship between the two image points\n\nSubstitute the ray (2) into (4):\n\n$$\nZ_2\\,\\tilde{\\mathbf x}_2 = Z_1\\,K_2 R K_1^{-1}\\,\\tilde{\\mathbf x}_1 + K_2\\mathbf t .\n$$\n\nDefine the **infinite homography** $H_\\infty = K_2 R K_1^{-1}$ with rows $\\mathbf h_1^\\top, \\mathbf h_2^\\top, \\mathbf h_3^\\top$, and write $K_2\\mathbf t = (a_1, a_2, a_3)^\\top$. Because the last row of $K_2$ is $(0, 0, 1)$, $a_3 = t_z$ and $\\mathbf h_3^\\top = \\mathbf r_3^\\top K_1^{-1}$, where $\\mathbf r_3^\\top$ is the third row of $R$. The third component of the equation gives the depth in camera 2:\n\n$$\nZ_2 = Z_1\\, \\mathbf r_3^\\top K_1^{-1}\\tilde{\\mathbf x}_1 + t_z . \\tag{5}\n$$\n\nDividing the first two components by it gives the image coordinates in camera 2 in terms of those in camera 1:\n\n$$\nu_2 = \\frac{Z_1\\,\\mathbf h_1^\\top\\tilde{\\mathbf x}_1 + a_1}{Z_1\\,\\mathbf h_3^\\top\\tilde{\\mathbf x}_1 + t_z},\n\\qquad\nv_2 = \\frac{Z_1\\,\\mathbf h_2^\\top\\tilde{\\mathbf x}_1 + a_2}{Z_1\\,\\mathbf h_3^\\top\\tilde{\\mathbf x}_1 + t_z}. \\tag{6}\n$$\n\nEquation (6) is the required relation. Reading it:\n\n- The term $Z_1 H_\\infty \\tilde{\\mathbf x}_1$ is caused by the **rotation** between the cameras. It does not depend on where $P$ is along the ray except through the common factor $Z_1$, which cancels when $\\mathbf t = 0$.\n- The term $K_2\\mathbf t$ is the **parallax** caused by the baseline. Its effect shrinks as $Z_1$ grows: for $Z_1 \\to \\infty$, $\\tilde{\\mathbf x}_2 \\simeq H_\\infty \\tilde{\\mathbf x}_1$.\n- With the static parameters known, $(u_2, v_2)$ is fixed by $(u_1, v_1)$ **and one scalar**, the depth $Z_1$. As $Z_1$ varies, $(u_2, v_2)$ traces a straight line in image 2, the epipolar line (section 7).\n\n### Worked oblique case\n\nTake a yaw-only rotation, $R = R_y(\\psi)$, with camera 2 moved by $b$ along $X$, $C_2 = (b, 0, 0)^\\top$, and zero skew. Then (3) gives\n\n$$\nP_2 = \\begin{pmatrix} \\cos\\psi\\,(X-b) + \\sin\\psi\\,Z \\\\ Y \\\\ -\\sin\\psi\\,(X-b) + \\cos\\psi\\,Z \\end{pmatrix}\n$$\n\nand, with $X = Z\\,(u_1 - c_{x,1})/f_{x,1}$ and $Y = Z\\,(v_1 - c_{y,1})/f_{y,1}$ from (2),\n\n$$\nu_2 = f_{x,2}\\,\\frac{\\cos\\psi\\,(X-b) + \\sin\\psi\\,Z}{-\\sin\\psi\\,(X-b) + \\cos\\psi\\,Z} + c_{x,2},\n$$\n\n$$\nv_2 = f_{y,2}\\,\\frac{Y}{-\\sin\\psi\\,(X-b) + \\cos\\psi\\,Z} + c_{y,2}.\n$$\n\nFor $\\psi = 0$ and identical cameras this collapses to the familiar rectified stereo result $v_2 = v_1$ and $u_1 - u_2 = f b / Z$ (the disparity), which confirms the general form.\n\n## 7. Removing the depth: the epipolar constraint\n\nMultiply (4) by $K_2^{-1}$ and use normalised coordinates $\\hat{\\mathbf x}_i = K_i^{-1}\\tilde{\\mathbf x}_i$:\n\n$$\nZ_2\\,\\hat{\\mathbf x}_2 = Z_1 R\\,\\hat{\\mathbf x}_1 + \\mathbf t .\n$$\n\nTake the cross product with $\\mathbf t$ on the left, using $[\\mathbf t]_\\times \\mathbf v = \\mathbf t \\times \\mathbf v$ and $\\mathbf t\\times\\mathbf t = 0$:\n\n$$\nZ_2\\,[\\mathbf t]_\\times \\hat{\\mathbf x}_2 = Z_1\\,[\\mathbf t]_\\times R\\,\\hat{\\mathbf x}_1 .\n$$\n\nTake the dot product with $\\hat{\\mathbf x}_2$. The left side vanishes because $\\mathbf t \\times \\hat{\\mathbf x}_2$ is perpendicular to $\\hat{\\mathbf x}_2$, and $Z_1 > 0$ (A5), so\n\n$$\n\\hat{\\mathbf x}_2^\\top E\\,\\hat{\\mathbf x}_1 = 0, \\qquad E = [\\mathbf t]_\\times R, \\tag{7}\n$$\n\n$$\n\\tilde{\\mathbf x}_2^\\top F\\,\\tilde{\\mathbf x}_1 = 0, \\qquad F = K_2^{-\\top}\\,[\\mathbf t]_\\times R\\,K_1^{-1}, \\tag{8}\n$$\n\nwith\n\n$$\n[\\mathbf t]_\\times = \\begin{pmatrix} 0 & -t_z & t_y \\\\ t_z & 0 & -t_x \\\\ -t_y & t_x & 0 \\end{pmatrix}.\n$$\n\n$E$ is the essential matrix (5 degrees of freedom) and $F$ the fundamental matrix (rank 2, 7 degrees of freedom). Equation (8) contains no depth: it is the relation between $(u_1, v_1)$ and $(u_2, v_2)$ that holds for **every** point, whatever its distance. Geometrically, $\\boldsymbol\\ell_2 = F\\tilde{\\mathbf x}_1$ is the epipolar line in image 2 on which $(u_2, v_2)$ must lie. All epipolar lines pass through the epipoles\n\n$$\n\\mathbf e_1 \\simeq K_1 C_2 = -K_1 R^\\top\\mathbf t, \\qquad \\mathbf e_2 \\simeq K_2\\mathbf t ,\n$$\n\nwhere $\\mathbf e_1$ is camera 2's centre seen by camera 1 and $\\mathbf e_2$ is camera 1's centre seen by camera 2.\n\n## 8. Recovering the point (triangulation)\n\nWhen both image points are measured, (6) can be solved for the depths. Rearranging the vector form of (6):\n\n$$\n\\begin{pmatrix} H_\\infty\\tilde{\\mathbf x}_1 & -\\tilde{\\mathbf x}_2 \\end{pmatrix}\n\\begin{pmatrix} Z_1 \\\\ Z_2 \\end{pmatrix} = -K_2\\mathbf t . \\tag{9}\n$$\n\nThese are three equations in two unknowns. They are consistent for exact data and solved by least squares when the pixels are noisy. Then $P_1 = Z_1 K_1^{-1}\\tilde{\\mathbf x}_1$ from (2). This is how a second camera removes the need for the tape-measured distance of Step 2. A baseline of zero ($\\mathbf t = 0$) makes the right-hand side vanish and the depth unrecoverable.\n\n## 9. Special cases used as checks\n\n| Case | Condition | Result |\n|------------------|------------------------------------|----------------------------------------------|\n| Pure rotation | $\\mathbf t = 0$ (camera turned about its centre) | $\\tilde{\\mathbf x}_2 \\simeq K_2 R K_1^{-1}\\tilde{\\mathbf x}_1$: a homography independent of depth (panoramas) |\n| Planar scene | $P$ on the plane $\\mathbf n^\\top P_1 = d$ | $\\mathbf t = \\mathbf t\\,\\mathbf n^\\top P_1/d$, so $\\tilde{\\mathbf x}_2 \\simeq K_2\\left(R + \\mathbf t\\,\\mathbf n^\\top / d\\right)K_1^{-1}\\tilde{\\mathbf x}_1$ |\n| Rectified stereo | $R = I$, $\\mathbf t = (-b, 0, 0)^\\top$, $K_1 = K_2$ | $v_2 = v_1$, $u_1 - u_2 = f b / Z$ |\n| Distant point | $Z_1 \\gg \\lVert\\mathbf t\\rVert$ | $\\tilde{\\mathbf x}_2 \\to H_\\infty\\tilde{\\mathbf x}_1$ |\n\n## 10. Static parameters, variables and how to obtain them\n\n| Quantity | Count | How it is determined |\n|----------------|----------|--------------------------------------------------------------------------|\n| $K_1$, $\\mathbf d_1$ | 4 (+1 skew) and 5 | Zhang calibration of camera 1 with a checkerboard (`cv2.calibrateCamera`, Step 1 of this assignment) |\n| $K_2$, $\\mathbf d_2$ | 4 (+1) and 5 | Same procedure for camera 2 |\n| $R$, $\\mathbf t$ | 3 + 3 | **Stereo calibration**: both cameras photograph the same checkerboard poses at the same time; `cv2.stereoCalibrate` (with the intrinsics fixed) returns $R$ and $\\mathbf t$. Equivalently, if one board pose is seen as $(R_{1b}, \\mathbf t_{1b})$ by camera 1 and $(R_{2b}, \\mathbf t_{2b})$ by camera 2, then $R = R_{2b}R_{1b}^\\top$ and $\\mathbf t = \\mathbf t_{2b} - R\\,\\mathbf t_{1b}$. Averaging over many poses reduces noise. |\n| $R$, $\\mathbf t$ without a board | 3 + 2, + scale | Match features between the two images, estimate $E$ with `cv2.findEssentialMat` (RANSAC) and decompose it with `cv2.recoverPose`. This gives $R$ and the direction of $\\mathbf t$; its length comes from the tape-measured baseline $\\lVert C_2\\rVert$ or a known object size. |\n| $E$, $F$ | 5, 7 | Computed from the above by (7) and (8), or estimated directly from at least 8 correspondences (`cv2.findFundamentalMat`) |\n| $(u_1, v_1)$, $(u_2, v_2)$ | 2 + 2 per point | Measured in the images (feature detector or manual clicks), then undistorted with $\\mathbf d_1$, $\\mathbf d_2$ |\n| $Z_1$, $Z_2$ | 1 + 1 per point | Unknown. Eliminated in (8), or solved for by triangulation (9) |\n| $P = (X, Y, Z)$ | 3 per point | Output of triangulation, or the input when predicting $(u_2, v_2)$ with (6) |\n\nStatic parameters are fixed once the rig is built and are found **once** by calibration. Variables change from point to point.\n\nA physical measurement of the baseline with a tape and of the angle with a protractor or the phone's IMU can serve as a rough initial guess for $(R, \\mathbf t)$, but it is less accurate than calibration because the optical centre lies inside the phone and cannot be located by eye.\n\n## 11. Numerical verification\n\n`cvcore/stereo_theory.py` builds a random oblique rig (two different cameras, camera 2 rotated by yaw, pitch and roll and displaced by about 0.8 m), projects 50 random points into both cameras, and checks equations (5), (6), (8), (9) and the special cases of section 9 against direct projection and against OpenCV's 8-point estimate of $F$. Every relation agrees to about $10^{-12}$ pixels or metres, which is floating-point precision. Run `python -m cvcore.stereo_theory` or use the \"Run the check\" panel on the web page, which also prints a worked example with all intermediate values.\n\n## Appendix: single-view measurement used in Step 2\n\nFor a flat object face parallel to the sensor at depth $Z$, (2) gives for each clicked, undistorted pixel\n\n$$\nX = Z\\,\\frac{u - c_x}{f_x}, \\qquad Y = Z\\,\\frac{v - c_y}{f_y},\n$$\n\nso the real distance between two image points is $L = \\sqrt{\\Delta X^2 + \\Delta Y^2}$, which for $f_x \\approx f_y = f$ reduces to $L \\approx Z\\,\\ell / f$ with $\\ell$ the length in pixels. To first order the relative error is\n\n$$\n\\frac{\\sigma_L}{L} \\approx \\sqrt{\\left(\\frac{\\sigma_Z}{Z}\\right)^2 + \\left(\\frac{\\sigma_f}{f}\\right)^2 + \\left(\\frac{\\sqrt2\\,\\sigma_{px}}{\\ell}\\right)^2 } .\n$$\n\nAt $Z = 2.5$ m a 1 cm error in distance costs 0.4 %, while a 2 pixel click error on a 300 pixel edge costs about 0.9 %. Click accuracy therefore dominates for small objects, and the distance measurement dominates for large ones.\n";
+  const math = []; const keep = (s) => `@@MATH${math.push(s) - 1}@@`;
+  const prot = md.replace(/\$\$[\s\S]+?\$\$/g, keep).replace(/\$[^$\n]+?\$/g, keep);
+  const escH = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  document.getElementById('theory').innerHTML =
+    marked.parse(prot).replace(/@@MATH(\d+)@@/g, (_, i) => escH(math[+i]))
+      .replace(/<h1>/, '<h1>4 &nbsp;');
+  await MathJax.startup.promise;
+  await MathJax.typesetPromise();
+  document.body.setAttribute('data-ready', '1');
+})();
+</script>
+</body></html>

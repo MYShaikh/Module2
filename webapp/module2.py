@@ -75,6 +75,14 @@ def _save_records(recs: list[dict]) -> None:
     VALID_FILE.write_text(json.dumps(recs, indent=1))
 
 
+# Same idea for the Step 3 log: start from the committed 20 measurements
+# (data/validation.csv) when the live state has no log yet.
+DEFAULT_VALID = ROOT / "data" / "validation.csv"
+if not VALID_FILE.exists() and DEFAULT_VALID.exists():
+    _save_records([{k: r.get(k) for k in validation.FIELDS if k != "id"}
+                   for r in validation.records_from_csv(DEFAULT_VALID.read_text(encoding="utf-8-sig"))])
+
+
 def _validation_payload():
     recs = _load_records()
     return {"records": recs, "stats": validation.compute_stats(recs)}

@@ -2,7 +2,7 @@
 
 Smartphone camera calibration, single-view measurement of real object dimensions with the perspective projection equations, a 20-measurement validation experiment, and the two-camera projection derivation, all runnable from the command line **and** from a web application.
 
-> **Author:** _your name_  **Panther ID:** _your id_  **Repo:** https://github.com/MYShaikh/Module2  **Live demo:** https://csc8830-homework2.onrender.com (free tier: the first visit after idle takes ~30–60 s to wake)
+> **Author:** Mohammad Yusuf I Shaikh  **Panther ID:** 002823136  **Repo:** https://github.com/MYShaikh/Module2  **Live demo:** https://csc8830-homework2.onrender.com (free tier: the first visit after idle takes ~30–60 s to wake)
 
 | Assignment part | Script (CLI) | Web app | Core code |
 |---|---|---|---|
@@ -42,6 +42,7 @@ scripts/
   step1_calibrate.py    Step 1 CLI
   step2_measure.py      Step 2 CLI (click window with magnifier, or --points)
   step3_validate.py     Step 3 CLI (summary.txt, stats.json, 3 plots)
+  make_report.py        builds the submission PDF (docs/Module2_Report.pdf) from the data below
 webapp/
   app.py                Flask app: home page lists every module (add future modules here)
   module2.py            Module 2 REST API + page
