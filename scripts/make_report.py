@@ -197,6 +197,28 @@ def worked_example(calib: dict, g: dict, width: int, height: int) -> dict:
             "width": (top + bottom) / 2, "height": (left + right) / 2, "res": r}
 
 
+def recompute_check(calib: dict, records: list[dict], photos: Path) -> dict:
+    """Recompute every logged value from its stored clicks with `calib`.
+
+    Shows that the table does not depend on which calibration run the web app
+    held during the session (returns the largest change and the new MAPE)."""
+    sizes, diffs, ape = {}, [], []
+    for r in records:
+        f = r["image"]
+        if f not in sizes:
+            h, w = load_image(photos / f).shape[:2]
+            sizes[f] = (w, h)
+        cam, _ = measurement.CameraModel.from_dict(calib).for_image(*sizes[f])
+        res = measurement.measure(parse_points(r["points"]), cam, float(r["distance_m"]), r.get("mode") or "rect",
+                                  r.get("notes") if r.get("notes") in ("depth", "range") else "depth")
+        v = res["width_cm"] if r["dimension"].lower().startswith("w") else res["height_cm"]
+        diffs.append(abs(v - float(r["measured_cm"])))
+        ape.append(abs(v - float(r["true_cm"])) / float(r["true_cm"]) * 100)
+    return {"max_diff_cm": max(diffs), "max_diff_pct": max(d / float(r["measured_cm"]) * 100
+                                                           for d, r in zip(diffs, records)),
+            "mape_pct": float(np.mean(ape))}
+
+
 # --------------------------------------------------------------------------- #
 # HTML
 # --------------------------------------------------------------------------- #
@@ -259,7 +281,7 @@ ul, ol { margin: 0 0 7pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
 """
 
 
-def build_html(a, calib, stats, rows, groups, figs, ex, ex_group, theory_md, checks) -> str:
+def build_html(a, calib, stats, rows, groups, figs, ex, ex_group, theory_md, checks, rc) -> str:
     S = stats["summary"]
     K = calib["camera_matrix"]; dist = calib["dist_coeffs"]; sd = calib.get("std_deviation", {})
     n_rej = len(calib.get("rejected_images", []))
@@ -469,6 +491,10 @@ Values are measured / true.</p>
 
 <h3>3.2 All measurements</h3>
 {table}
+<div class="note"><b>Calibration used for the logged values.</b> {a.session_note}
+Recomputing all {S['n']} values from the stored clicks with the calibration of Section 1 changes them by at most
+{rc['max_diff_cm']:.2f} cm ({rc['max_diff_pct']:.1f} %), and the MAPE becomes {rc['mape_pct']:.2f} % instead of
+{S['mape_pct']:.2f} %, so the conclusions below do not depend on which of the two calibration runs is used.</div>
 
 <h3>3.3 Error statistics</h3>
 <div class="kpis">
@@ -567,6 +593,8 @@ def main():
     ap.add_argument("--live", default="https://csc8830-homework2.onrender.com")
     ap.add_argument("--video", default="", help="optional link to the demo video")
     ap.add_argument("--example", default="Mouse Box", help="object used for the Step 2 worked example")
+    ap.add_argument("--session-note", default="",
+                    help="HTML sentence describing the calibration the web app held during the measuring session")
     ap.add_argument("--out", default=str(ROOT / "docs" / "Module2_Report.pdf"))
     a = ap.parse_args()
 
@@ -601,12 +629,13 @@ def main():
     h, w = load_image(photos / ex_group["image"]).shape[:2]
     figs["example"] = full_frame_figure(ex_group, photos)
     ex = worked_example(calib, ex_group, w, h)
+    rc = recompute_check(calib, records, photos)
 
     theory_md = (ROOT / "docs" / "theory.md").read_text(encoding="utf-8")
     checks = stereo_theory.verify()["checks"]
 
     page = OUT_DIR / "report.html"
-    page.write_text(build_html(a, calib, stats, rows, groups_l, figs, ex, ex_group, theory_md, checks), encoding="utf-8")
+    page.write_text(build_html(a, calib, stats, rows, groups_l, figs, ex, ex_group, theory_md, checks, rc), encoding="utf-8")
     print(f"HTML written to {page}")
 
     browser = find_browser()
