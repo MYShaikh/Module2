@@ -14,7 +14,7 @@ its clicked outline, error plots), writes docs/report/report.html and prints it
 to PDF with headless Chrome or Edge (MathJax renders the equations).
 
 Usage (from the repo root)
-    python scripts/make_report.py --photos path/to/photos \
+    python scripts/make_report.py [--photos data/chessimages] \
         --name "Your Name" --panther-id 000000000 --phone "Google Pixel 10"
 
 Output: docs/Module2_Report.pdf  (and docs/report/ with the HTML and figures)
@@ -556,7 +556,8 @@ def find_browser() -> str | None:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--photos", required=True, help="folder with the original calibration + measurement photos")
+    ap.add_argument("--photos", default=str(ROOT / "data" / "chessimages"),
+                    help="folder with the original calibration + measurement photos")
     ap.add_argument("--calib", default=str(ROOT / "data" / "calibration.json"))
     ap.add_argument("--csv", default=str(ROOT / "data" / "validation.csv"))
     ap.add_argument("--name", required=True)

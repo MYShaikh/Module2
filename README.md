@@ -51,6 +51,9 @@ docs/
   theory.md / theory.pdf   typed derivation for the report
 tests/test_synthetic.py    end-to-end test with a known camera
 data/                   checkerboard PDFs, synthetic sample data, your outputs
+  chessimages/          the original Pixel 10 photos: 1-26.jpeg calibration, the rest measurement
+  calibration.json      Step 1 result used for the submission
+  validation.csv        Step 3 log: 20 measurements at 2.1336 m (7 ft)
 ```
 
 ## 3. Doing the experiment
